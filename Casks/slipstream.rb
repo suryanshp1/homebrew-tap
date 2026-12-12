@@ -1,6 +1,6 @@
 cask "slipstream" do
   version "1.0.0"
-  sha256 "8840d2eb3a08ba33fbce62ecf6ea4f33418a489e647df2227d7b4477b42c6d0c"
+  sha256 "5655ccaffd741cb2f6297453244c69ab9321f5b255c5d8be889ac02f4583bad7"
 
   url "https://github.com/suryanshp1/SlipStream-app/releases/download/v#{version}/Slipstream_#{version}_aarch64.dmg"
   name "Slipstream"
