@@ -1,0 +1,34 @@
+name: Validate Homebrew Tap
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Link & Trust Tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/suryanshp1/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust suryanshp1/tap
+
+      - name: Validate Casks
+        run: |
+          brew style --display-cop-names suryanshp1/tap
+          for cask in Casks/*.rb; do
+            token="$(basename "$cask" .rb)"
+            ruby -c "$cask"
+            brew info --cask "suryanshp1/tap/$token"
+            brew audit --cask --strict "suryanshp1/tap/$token"
+          done
