@@ -1,6 +1,6 @@
 cask "diskforge" do
   version "1.0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "8c6a7b9a6af7288df37be889876641e23b8b9a645682fcbe4cb8cd0fdc3b1e0c"
 
   url "https://github.com/suryanshp1/DiskForge-app/releases/download/v#{version}/DiskForge_#{version}_aarch64.dmg"
   name "DiskForge"
