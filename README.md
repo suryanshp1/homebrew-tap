@@ -1,18 +1,27 @@
-# Homebrew Tap for Slipstream
+# suryanshp1 Homebrew Tap
 
-Official personal [Homebrew](https://brew.sh) tap for **[Slipstream](https://suryanshp1.github.io/SlipStream-web)** — a native Apple Silicon BitTorrent client built with Rust, Tauri v2, and Svelte 5.
+Official personal [Homebrew](https://brew.sh) tap for macOS desktop apps published by [@suryanshp1](https://github.com/suryanshp1).
 
-- **App Repository:** [suryanshp1/SlipStream-app](https://github.com/suryanshp1/SlipStream-app)
-- **Requirements:** macOS 13.0+ (Ventura or later) on Apple Silicon (`arm64`)
+## Casks
 
-## Install
+| Cask | Description | Min macOS | Architecture | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| `slipstream` | Native Apple Silicon BitTorrent client with Zero-Leak Smart VPN Sentinel | macOS 13.0+ (Ventura) | `arm64` | [SlipStream-app](https://github.com/suryanshp1/SlipStream-app) |
+| `diskforge` | APFS-aware storage analyser and developer cache reclaimer | macOS 14.0+ (Sonoma) | `arm64` | [DiskForge-app](https://github.com/suryanshp1/DiskForge-app) |
 
 ```bash
 brew tap suryanshp1/tap
-brew install --cask slipstream
 ```
 
-Or install directly in one command:
+---
+
+## Slipstream
+
+- **Website:** [suryanshp1.github.io/SlipStream-web](https://suryanshp1.github.io/SlipStream-web)
+- **App Repository:** [suryanshp1/SlipStream-app](https://github.com/suryanshp1/SlipStream-app)
+- **Requirements:** macOS 13.0+ (Ventura or later) on Apple Silicon (`arm64`)
+
+### Install
 
 ```bash
 brew install --cask suryanshp1/tap/slipstream
@@ -20,11 +29,9 @@ brew install --cask suryanshp1/tap/slipstream
 
 This installs `Slipstream.app` into `/Applications` and links `slipstream-cli` as `slipstream` in your Homebrew `bin` directory.
 
-## First-Launch Gatekeeper Notice
+### First-Launch Gatekeeper Notice
 
 Slipstream releases are currently **ad-hoc signed** (not notarized with a paid Apple Developer ID). Because modern Homebrew removes `--no-quarantine` and preserves macOS download quarantine attributes, macOS Gatekeeper may block the first launch.
-
-Use either option below after installing:
 
 - **Terminal:**
   ```bash
@@ -32,7 +39,7 @@ Use either option below after installing:
   ```
 - **System Settings (GUI):** Open **Slipstream** once, click **Done**, then go to **System Settings → Privacy & Security → Security → Open Anyway**.
 
-## CLI & Automation
+### CLI & Automation
 
 After clearing quarantine, the `slipstream` command is available on your `PATH`:
 
@@ -48,7 +55,7 @@ To launch the daemon strictly headless in the macOS Menu Bar (zero `WKWebView`):
 /Applications/Slipstream.app/Contents/MacOS/slipstream --headless
 ```
 
-## Upgrade & Uninstall
+### Upgrade & Uninstall
 
 ```bash
 # Upgrade to the latest release
@@ -61,6 +68,54 @@ brew uninstall --cask slipstream
 brew uninstall --cask --zap slipstream
 ```
 
+---
+
+## DiskForge
+
+- **Website:** [diskforge-web.pages.dev](https://diskforge-web.pages.dev)
+- **App Repository:** [suryanshp1/DiskForge-app](https://github.com/suryanshp1/DiskForge-app)
+- **Requirements:** macOS 14.0+ (Sonoma or later) on Apple Silicon (`arm64`)
+
+### Install
+
+```bash
+brew install --cask suryanshp1/tap/diskforge
+```
+
+### First-Launch Gatekeeper Notice
+
+DiskForge `v1.0.0` releases are currently **ad-hoc signed** (not notarized with a paid Apple Developer ID). If macOS Gatekeeper blocks the first launch:
+
+```bash
+xattr -cr /Applications/DiskForge.app
+```
+
+### Full Disk Access (Important)
+
+DiskForge works best with **Full Disk Access** enabled:
+
+`System Settings → Privacy & Security → Full Disk Access → DiskForge`
+
+Because ad-hoc signed builds change code identity on every build, macOS **revokes Full Disk Access on every upgrade**. Re-enable it in System Settings after running `brew upgrade --cask diskforge`.
+
+### Upgrade & Uninstall
+
+```bash
+# Upgrade to the latest release
+brew update && brew upgrade --cask diskforge
+
+# Uninstall the app
+brew uninstall --cask diskforge
+
+# Uninstall and remove history.db, application support, caches, preferences, saved state, and WebKit data
+brew uninstall --cask --zap diskforge
+```
+
+---
+
 ## Release Automation
 
-`Casks/slipstream.rb` is automatically updated by the [SlipStream-app release workflow](https://github.com/suryanshp1/SlipStream-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published (using the `HOMEBREW_TAP_TOKEN` repository secret).
+- `Casks/slipstream.rb` is automatically updated by the [SlipStream-app release workflow](https://github.com/suryanshp1/SlipStream-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
+- `Casks/diskforge.rb` is automatically updated by the [DiskForge-app release workflow](https://github.com/suryanshp1/DiskForge-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
+
+Both workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
