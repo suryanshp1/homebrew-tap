@@ -8,6 +8,7 @@ Official personal [Homebrew](https://brew.sh) tap for macOS desktop apps publish
 | :--- | :--- | :--- | :--- | :--- |
 | `slipstream` | Native Apple Silicon BitTorrent client with Zero-Leak Smart VPN Sentinel | macOS 13.0+ (Ventura) | `arm64` | [SlipStream-app](https://github.com/suryanshp1/SlipStream-app) |
 | `diskforge` | APFS-aware storage analyser and developer cache reclaimer | macOS 14.0+ (Sonoma) | `arm64` | [DiskForge-app](https://github.com/suryanshp1/DiskForge-app) |
+| `lumen` | GPLv3 HDR macOS video player built with Rust, Tauri v2, and libmpv | macOS 14.0+ (Sonoma) | `arm64` | [Lumen-Player-app](https://github.com/suryanshp1/Lumen-Player-app) |
 
 ```bash
 brew tap suryanshp1/tap
@@ -113,9 +114,49 @@ brew uninstall --cask --zap diskforge
 
 ---
 
+## Lumen Player
+
+- **Website:** [lumen-player-web.pages.dev](https://lumen-player-web.pages.dev)
+- **App Repository:** [suryanshp1/Lumen-Player-app](https://github.com/suryanshp1/Lumen-Player-app)
+- **Requirements:** macOS 14.0+ (Sonoma or later) on Apple Silicon (`arm64`)
+
+### Install
+
+```bash
+brew install --cask suryanshp1/tap/lumen
+```
+
+### First-Launch Gatekeeper Notice
+
+Lumen Player `v1.0.0` releases are currently **ad-hoc signed** (not notarized with a paid Apple Developer ID). If macOS Gatekeeper blocks the first launch:
+
+```bash
+xattr -cr "/Applications/Lumen Player.app"
+```
+
+### Local Network Privacy (macOS 15+)
+
+On macOS 15+, allow **Local Network** access when prompted to use LAN casting, SSDP discovery, and the QR mobile remote control.
+
+### Upgrade & Uninstall
+
+```bash
+# Upgrade to the latest release
+brew update && brew upgrade --cask lumen
+
+# Uninstall the app
+brew uninstall --cask lumen
+
+# Uninstall and remove lumen.db, application support, caches, preferences, saved state, and WebKit data
+brew uninstall --cask --zap lumen
+```
+
+---
+
 ## Release Automation
 
 - `Casks/slipstream.rb` is automatically updated by the [SlipStream-app release workflow](https://github.com/suryanshp1/SlipStream-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/diskforge.rb` is automatically updated by the [DiskForge-app release workflow](https://github.com/suryanshp1/DiskForge-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
+- `Casks/lumen.rb` is automatically updated by the [Lumen-Player-app release workflow](https://github.com/suryanshp1/Lumen-Player-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 
-Both workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
+All three workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
