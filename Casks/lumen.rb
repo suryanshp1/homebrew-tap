@@ -1,6 +1,6 @@
 cask "lumen" do
   version "1.0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "72309b290c03166a283eb4d16de21e6eb9494b18118a80a2804dd673f5b7ef73"
 
   url "https://github.com/suryanshp1/Lumen-Player-app/releases/download/v#{version}/LumenPlayer_#{version}_aarch64.dmg"
   name "Lumen Player"
