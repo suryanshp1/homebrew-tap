@@ -1,6 +1,6 @@
 cask "kestrel" do
   version "0.1.0"
-  sha256 "4cb6b99c4e51d09b3da208a69562c092e519ec39ae7b891d66e11b59649bdae8"
+  sha256 "493724122ef3228da20d00445989812ce6a87bd96161ff6ce77b5bc229629575"
 
   url "https://github.com/suryanshp1/Kestrel/releases/download/v#{version}/Kestrel-#{version}-arm64.dmg"
   name "Kestrel"
