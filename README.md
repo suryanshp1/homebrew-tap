@@ -9,6 +9,7 @@ Official personal [Homebrew](https://brew.sh) tap for macOS desktop apps publish
 | `slipstream` | Native Apple Silicon BitTorrent client with Zero-Leak Smart VPN Sentinel | macOS 13.0+ (Ventura) | `arm64` | [SlipStream-app](https://github.com/suryanshp1/SlipStream-app) |
 | `diskforge` | APFS-aware storage analyser and developer cache reclaimer | macOS 14.0+ (Sonoma) | `arm64` | [DiskForge-app](https://github.com/suryanshp1/DiskForge-app) |
 | `lumen` | GPLv3 HDR macOS video player built with Rust, Tauri v2, and libmpv | macOS 14.0+ (Sonoma) | `arm64` | [Lumen-Player-app](https://github.com/suryanshp1/Lumen-Player-app) |
+| `kestrel` | Native macOS browser with adblock-rust shields and CaMeL agent security | macOS 15.4+ (Sequoia) | `arm64` | [Kestrel](https://github.com/suryanshp1/Kestrel) |
 
 ```bash
 brew tap suryanshp1/tap
@@ -153,10 +154,52 @@ brew uninstall --cask --zap lumen
 
 ---
 
+## Kestrel
+
+- **Website:** [kestrel-web.pages.dev](https://kestrel-web.pages.dev)
+- **App Repository:** [suryanshp1/Kestrel](https://github.com/suryanshp1/Kestrel)
+- **Requirements:** macOS 15.4+ (Sequoia or later) on Apple Silicon (`arm64`)
+
+### Install
+
+```bash
+brew install --cask suryanshp1/tap/kestrel
+```
+
+This installs `Kestrel.app` into `/Applications` and links the `kestrel` CLI on your Homebrew `bin` directory.
+
+### First-Launch Gatekeeper Notice
+
+Kestrel `v0.1.0` releases are currently **ad-hoc signed** (not notarized with a paid Apple Developer ID). If macOS Gatekeeper blocks the first launch:
+
+```bash
+xattr -cr /Applications/Kestrel.app
+```
+
+### Passkeys / WebAuthn
+
+Native macOS Passkeys require Apple's managed browser entitlement and are disabled in ad-hoc builds; use Kestrel's Keychain autofill or encrypted password vault.
+
+### Upgrade & Uninstall
+
+```bash
+# Upgrade to the latest release
+brew update && brew upgrade --cask kestrel
+
+# Uninstall the app and CLI symlink
+brew uninstall --cask kestrel
+
+# Uninstall and remove application support, caches, preferences, saved state, and WebKit data
+brew uninstall --cask --zap kestrel
+```
+
+---
+
 ## Release Automation
 
 - `Casks/slipstream.rb` is automatically updated by the [SlipStream-app release workflow](https://github.com/suryanshp1/SlipStream-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/diskforge.rb` is automatically updated by the [DiskForge-app release workflow](https://github.com/suryanshp1/DiskForge-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/lumen.rb` is automatically updated by the [Lumen-Player-app release workflow](https://github.com/suryanshp1/Lumen-Player-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
+- `Casks/kestrel.rb` is automatically updated by the [Kestrel release workflow](https://github.com/suryanshp1/Kestrel/blob/main/.github/workflows/release.yml) whenever a `v*.*.*` tag is published.
 
-All three workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
+All four workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
