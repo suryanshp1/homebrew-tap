@@ -1,6 +1,6 @@
 cask "slatelink" do
   version "0.1.0"
-  sha256 "18e862bb0ad2fdf8b2fcd3818517ef70bbff952bbfbd88d43721fa4a49d3a638"
+  sha256 "c5745a1d3f48089a9cc962d39b9876135ef80e5eb8b256e998dccd3f347960e9"
 
   url "https://github.com/suryanshp1/SlateLink/releases/download/v#{version}/SlateLink-#{version}-arm64.dmg"
   name "SlateLink"
