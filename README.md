@@ -10,6 +10,7 @@ Official personal [Homebrew](https://brew.sh) tap for macOS desktop apps publish
 | `diskforge` | APFS-aware storage analyser and developer cache reclaimer | macOS 14.0+ (Sonoma) | `arm64` | [DiskForge-app](https://github.com/suryanshp1/DiskForge-app) |
 | `lumen` | GPLv3 HDR macOS video player built with Rust, Tauri v2, and libmpv | macOS 14.0+ (Sonoma) | `arm64` | [Lumen-Player-app](https://github.com/suryanshp1/Lumen-Player-app) |
 | `kestrel` | Native macOS browser with adblock-rust shields and CaMeL agent security | macOS 15.4+ (Sequoia) | `arm64` | [Kestrel](https://github.com/suryanshp1/Kestrel) |
+| `slatelink` | Zero-cloud local Mac display, trackpad, stylus, and macro deck companion | macOS 14.0+ (Sonoma) | `arm64` | [SlateLink](https://github.com/suryanshp1/SlateLink) |
 
 ```bash
 brew tap suryanshp1/tap
@@ -195,11 +196,62 @@ brew uninstall --cask --zap kestrel
 
 ---
 
+## SlateLink
+
+- **Website:** [slatelink-web.pages.dev](https://slatelink-web.pages.dev)
+- **App Repository:** [suryanshp1/SlateLink](https://github.com/suryanshp1/SlateLink)
+- **Requirements:** macOS 14.0+ (Sonoma or later) on Apple Silicon (`arm64`); macOS 14.2+ recommended for Core Audio Process Tap
+
+### Install
+
+```bash
+brew install --cask suryanshp1/tap/slatelink
+```
+
+This installs `SlateLink.app` into `/Applications` and links `slatelink-cli` as `slatelink` in your Homebrew `bin` directory.
+
+### First-Launch Gatekeeper Notice
+
+SlateLink `v0.1.0` releases are currently **ad-hoc signed** (not notarized with a paid Apple Developer ID). If macOS Gatekeeper blocks the first launch:
+
+```bash
+xattr -cr /Applications/SlateLink.app
+```
+
+### Permissions
+
+Grant **Screen Recording** and **Accessibility** permissions in **System Settings → Privacy & Security** for display capture and touch/trackpad/stylus input injection. Because ad-hoc builds change code identity across upgrades, you may need to re-enable those permissions after running `brew upgrade --cask slatelink`. macOS 14.2+ is recommended for driverless Core Audio Process Tap streaming.
+
+### CLI & Automation
+
+After clearing quarantine, the `slatelink` command is available on your `PATH`:
+
+```bash
+slatelink --help
+slatelink --usb-only --port 8420
+```
+
+### Upgrade & Uninstall
+
+```bash
+# Upgrade to the latest release
+brew update && brew upgrade --cask slatelink
+
+# Uninstall the app and CLI symlink
+brew uninstall --cask slatelink
+
+# Uninstall and remove application support, caches, preferences, and saved state
+brew uninstall --cask --zap slatelink
+```
+
+---
+
 ## Release Automation
 
 - `Casks/slipstream.rb` is automatically updated by the [SlipStream-app release workflow](https://github.com/suryanshp1/SlipStream-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/diskforge.rb` is automatically updated by the [DiskForge-app release workflow](https://github.com/suryanshp1/DiskForge-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/lumen.rb` is automatically updated by the [Lumen-Player-app release workflow](https://github.com/suryanshp1/Lumen-Player-app/blob/main/.github/workflows/release-macos.yml) whenever a `v*` tag is published.
 - `Casks/kestrel.rb` is automatically updated by the [Kestrel release workflow](https://github.com/suryanshp1/Kestrel/blob/main/.github/workflows/release.yml) whenever a `v*.*.*` tag is published.
+- `Casks/slatelink.rb` is automatically updated by the [SlateLink release workflow](https://github.com/suryanshp1/SlateLink/blob/main/.github/workflows/release.yml) whenever a `v*.*.*` tag is published.
 
-All four workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
+All five workflows use the `HOMEBREW_TAP_TOKEN` repository secret and retry on concurrent pushes.
